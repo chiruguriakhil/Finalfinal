@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Akhil ❤️ Mamatha</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Georgia', serif;
+  background: linear-gradient(180deg,#2b0036,#4a0063);
+  color: white;
+  overflow-x: hidden;
+}
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 30px 15px;
+  text-align: center;
+}
+.page.active { display: block; }
+
+.cross {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  font-size: 160px;
+  opacity: 0.06;
+  z-index: 0;
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  max-width: 500px;
+  margin: auto;
+  background: rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 0 25px rgba(255,192,255,0.3);
+}
+
+button {
+  margin-top: 20px;
+  padding: 14px 26px;
+  border-radius: 30px;
+  border: none;
+  background: #ffd1ec;
+  font-size: 16px;
+  box-shadow: 0 0 12px #ff9adf;
+}
+
+.flowers span {
+  position: fixed;
+  top: -40px;
+  font-size: 24px;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+
+.signature {
+  background: white;
+  border-radius: 12px;
+  touch-action: none;
+}
+
+.emojis {
+  font-size: 80px;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+.big {
+  font-size: 36px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="cross">✝️</div>
+
+<div class="flowers">
+  <span style="left:10%;animation-duration:10s">🌸</span>
+  <span style="left:30%;animation-duration:13s">🌼</span>
+  <span style="left:50%;animation-duration:11s">🌺</span>
+  <span style="left:70%;animation-duration:14s">🌷</span>
+  <span style="left:90%;animation-duration:12s">🌹</span>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page active">
+  <div class="card">
+    <h1>Akhil ❤️ Mamatha</h1>
+    <p>By the grace of the Lord Jesus Christ</p>
+    <p>“What God has joined together, let no one separate.”</p>
+    <p>Thank You Lord for everything in this year 🙏</p>
+    <button onclick="next()">Continue</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <div class="card">
+    <p>Marriage is a covenant, not a contract.</p>
+    <p>Love never fails. — 1 Corinthians 13</p>
+    <p>I choose you today and for all my tomorrows.</p>
+    <button onclick="next()">Continue</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <div class="card">
+    <h2>Will you be my wife?</h2>
+    <button onclick="yes()">YES – I want to be your wife</button><br/>
+    <button onclick="no()">NO</button>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="pwd">
+  <div class="card">
+    <p>Enter password to reselect</p>
+    <input id="pass" type="password"/>
+    <button onclick="check()">Submit</button>
+  </div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+  <div class="card">
+    <div class="emojis">
+      <div>🤵<br><small>Akhil</small></div>
+      <div>👰<br><small>Mamatha</small></div>
+    </div>
+    <button onclick="next()">Proceed to Certificate</button>
+  </div>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page">
+  <div class="card">
+    <h2>Marriage Promise Certificate</h2>
+    <p>Witness: Lord Jesus Christ ✝️</p>
+    <p>Husband: AKHIL</p>
+    <p>Wife Signature:</p>
+    <canvas id="sig" width="300" height="150" class="signature"></canvas>
+    <button onclick="seal()">Seal 🔐</button>
+  </div>
+</div>
+
+<!-- PAGE 7 -->
+<div class="page">
+  <div class="card">
+    <h2>Marriage Certificate</h2>
+    <p>Date: <span id="date"></span></p>
+    <p>
+      Before God, Akhil promises to love, protect,
+      honor, and stand with his wife for all his life.
+    </p>
+    <button onclick="next()">Start Our Journey</button>
+  </div>
+</div>
+
+<!-- PAGE 8 -->
+<div class="page">
+  <div class="card">
+    <h1 class="big">🎉 Happy New Year 🎉</h1>
+    <p>My Wife Mamatha ❤️</p>
+    <button onclick="next()">Continue</button>
+  </div>
+</div>
+
+<!-- PAGE 9 -->
+<div class="page">
+  <div class="card">
+    <div class="emojis" id="pair">
+      🤵 &nbsp;&nbsp; 👰
+    </div>
+    <button onclick="kiss()">Kiss 😘</button>
+    <button onclick="hug()">Hug 🫂</button>
+  </div>
+</div>
+
+<!-- PAGE 10 -->
+<div class="page">
+  <div class="card">
+    <p class="big">😘🫂</p>
+    <p>I love you ra naa Mamatha<br>
+    Naa mudhula pellamaaa ❤️🫂😭😩</p>
+  </div>
+</div>
+
+<script>
+let p = 0;
+const pages = document.querySelectorAll('.page');
+function next(){ pages[p++].classList.remove('active'); pages[p].classList.add('active'); }
+function yes(){ next(); }
+function no(){ pages[p].classList.remove('active'); document.getElementById('pwd').classList.add('active'); }
+function check(){
+  if(document.getElementById('pass').value === "7"){
+    document.getElementById('pwd').classList.remove('active');
+    pages[p].classList.add('active');
+  }
+}
+function seal(){
+  document.getElementById('date').innerText = new Date().toDateString();
+  next();
+}
+function kiss(){
+  document.getElementById('pair').innerText = "😘";
+  next();
+}
+function hug(){
+  document.getElementById('pair').innerText = "🫂";
+  next();
+}
+
+// signature
+const c = document.getElementById('sig');
+const ctx = c.getContext('2d');
+let draw=false;
+c.addEventListener('pointerdown',()=>draw=true);
+c.addEventListener('pointerup',()=>draw=false);
+c.addEventListener('pointermove',e=>{
+ if(!draw)return;
+ ctx.lineTo(e.offsetX,e.offsetY);
+ ctx.stroke();
+});
+</script>
+
+</body>
+</html>
